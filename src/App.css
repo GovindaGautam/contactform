@@ -1,0 +1,191 @@
+/* ── Shell ── */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+/* ── Header ── */
+.app-header {
+  background: var(--primary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--accent);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+}
+.api-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 5px 12px;
+}
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.api-badge code {
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: none;
+  padding: 0;
+}
+
+/* ── Hero ── */
+.hero-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+  animation: heroIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--primary);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 18px;
+}
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+.hero-accent {
+  background: var(--accent);
+  padding: 0 6px;
+  display: inline-block;
+  transform: skewX(-2deg);
+}
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+/* ── Main layout ── */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .main-content { grid-template-columns: 1fr; }
+}
+
+/* ── Form card ── */
+.form-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 36px;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.05);
+}
+.form-card-header { margin-bottom: 28px; }
+.form-card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.form-card-sub { font-size: 0.85rem; color: var(--text-muted); }
+
+/* ── Info panel ── */
+.info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.info-block {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 18px;
+  transition: border-color 0.18s;
+}
+.info-block:hover { border-color: var(--primary); }
+.info-icon { font-size: 1.3rem; margin-bottom: 8px; }
+.info-block h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.info-block p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+.env-block { background: var(--primary); border-color: var(--primary); }
+.env-block h4, .env-block .info-icon { color: var(--accent); }
+.env-preview {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  padding: 8px 10px;
+  margin-top: 6px;
+}
+
+/* ── Footer ── */
+.app-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 16px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}

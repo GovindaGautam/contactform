@@ -1,0 +1,148 @@
+/* ── Form wrapper ── */
+.cf-form {
+  animation: formIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes formIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Labels ── */
+.cf-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.required-star { color: var(--error); margin-left: 2px; }
+
+/* ── Inputs ── */
+.cf-input {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  background: #fff;
+  color: var(--primary);
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.cf-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(10,10,10,0.08);
+  outline: none;
+}
+.cf-input.is-valid { border-color: var(--success); }
+.cf-input.is-invalid { border-color: var(--error); }
+.cf-textarea { resize: vertical; min-height: 120px; }
+
+/* ── Field error ── */
+.field-error {
+  font-size: 0.8rem;
+  color: var(--error);
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: var(--error);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── Char count ── */
+.char-count { font-size: 0.75rem; color: var(--text-muted); }
+.char-warn  { color: var(--text-muted); }
+.char-ok    { color: var(--success); }
+
+/* ── Buttons ── */
+.cf-btn-primary {
+  background: var(--primary);
+  color: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  padding: 11px 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.18s, transform 0.15s;
+}
+.cf-btn-primary:hover:not(:disabled) {
+  background: #222;
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.cf-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-arrow { transition: transform 0.18s; }
+.cf-btn-primary:hover .btn-arrow { transform: translateX(3px); }
+
+.cf-btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  transition: border-color 0.18s, color 0.18s;
+}
+.cf-btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ── Alert ── */
+.cf-alert-error {
+  background: rgba(255,59,59,0.06);
+  border: 1.5px solid rgba(255,59,59,0.2);
+  border-radius: var(--radius);
+  color: var(--error);
+  font-size: 0.875rem;
+  padding: 12px 16px;
+}
+
+/* ── Note ── */
+.cf-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+
+/* ── Success Panel ── */
+.success-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  animation: formIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.success-icon-wrap {
+  margin-bottom: 20px;
+  animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.1s both;
+}
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.success-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.success-body { color: var(--text-muted); font-size: 0.95rem; }
